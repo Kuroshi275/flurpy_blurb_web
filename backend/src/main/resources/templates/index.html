@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Головна')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<section class="hero">
+    <div class="container hero-content">
+        <img th:src="@{/img/bird.png}" alt="Пташка Flurpy" class="hero-bird">
+        <div>
+            <h1>Махай крилами. Оминай труби. Збивай перешкоди ракетами.</h1>
+            <p class="lead">Flurpy Blurb - аркада, де одна помилка коштує всього забігу.
+                Зареєструйся, щоб твої рекорди потрапили в загальну таблицю.</p>
+            <p>
+                <a th:href="${playUrl}" class="btn btn-play btn-big">Грати зараз</a>
+                <a sec:authorize="!isAuthenticated()" th:href="@{/register}" class="btn btn-ghost btn-big">Реєстрація</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<main class="container grid-3">
+    <section class="card">
+        <h2>Топ за добу</h2>
+        <p th:if="${#lists.isEmpty(topToday)}" class="muted">Сьогодні ще ніхто не грав. Будь першим!</p>
+        <ol class="mini-board" th:unless="${#lists.isEmpty(topToday)}">
+            <li th:each="row : ${topToday}">
+                <a th:href="@{/players/{u}(u=${row.username()})}" th:text="${row.username()}">нік</a>
+                <strong th:text="${row.bestScore()}">0</strong>
+            </li>
+        </ol>
+    </section>
+
+    <section class="card">
+        <h2>Топ за весь час</h2>
+        <p th:if="${#lists.isEmpty(topAll)}" class="muted">Рекордів ще немає.</p>
+        <ol class="mini-board" th:unless="${#lists.isEmpty(topAll)}">
+            <li th:each="row : ${topAll}">
+                <a th:href="@{/players/{u}(u=${row.username()})}" th:text="${row.username()}">нік</a>
+                <strong th:text="${row.bestScore()}">0</strong>
+            </li>
+        </ol>
+        <a th:href="@{/leaderboard}">Уся таблиця &rarr;</a>
+    </section>
+
+    <section class="card">
+        <h2>Новини</h2>
+        <article th:each="post : ${latestNews}" class="news-mini">
+            <a th:href="@{/news/{id}(id=${post.id})}" th:text="${post.title}">Заголовок</a>
+            <div class="muted small" th:text="${@fmt.date(post.publishedAt)}">01.01.2026</div>
+        </article>
+        <a th:href="@{/news}">Усі новини &rarr;</a>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

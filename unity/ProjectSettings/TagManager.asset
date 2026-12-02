@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - Pipe
+  - Obstacle
+  - Cloud
+  - Trigger
+  - Bird
+  - Dead Board
+  - Game Logic
+  - Pause Logic
+  - Game Over Logic
+  - Rocket
+  - Rocket Launcher
+  - Logic
+  - Main Menu Logic
+  - Pipe With Button
+  - Button On Pipe
+  - Pipes Spawner
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Bird
+  - Water
+  - UI
+  - Pipe
+  - Cloud
+  - Trigger
+  - Rocket
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 1782041381
+    locked: 0
+  - name: Player
+    uniqueID: 2649957285
+    locked: 0
+  - name: Pipe
+    uniqueID: 1761574159
+    locked: 0
+  - name: Rocket
+    uniqueID: 2848833955
+    locked: 0
+  - name: Button
+    uniqueID: 2388578211
+    locked: 0
+  m_RenderingLayers:
+  - Default

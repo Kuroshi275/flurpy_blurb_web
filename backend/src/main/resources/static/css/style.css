@@ -1,0 +1,188 @@
+/* Flurpy Blurb - стилі сайту. Кольори взято з графіки гри (небо, хмари, червона пташка). */
+:root {
+    --sky-top: #1f8fe6;
+    --sky-bottom: #7cc7f5;
+    --cloud: #eef7ff;
+    --bird: #f0465a;
+    --bird-dark: #c72f43;
+    --ink: #10243a;
+    --ink-soft: #4a6079;
+    --card: #ffffff;
+    --line: #d6e6f5;
+    --ok: #1f9d55;
+    --danger: #d64545;
+    --radius: 14px;
+    --shadow: 0 6px 20px rgba(16, 36, 58, 0.10);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #e6f4ff 0%, #f6fbff 320px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; padding: 24px 0 40px; }
+a { color: var(--sky-top); }
+a:hover { color: var(--bird); }
+h1, h2 { line-height: 1.2; }
+h1 { margin-top: 0; }
+
+.container { width: min(1100px, 100% - 32px); margin: 0 auto; }
+.narrow { width: min(760px, 100% - 32px); }
+
+/* ---------- Шапка ---------- */
+.site-header {
+    background: linear-gradient(180deg, var(--sky-top), #3aa3ee);
+    color: #fff;
+    box-shadow: var(--shadow);
+}
+.header-row { display: flex; align-items: center; gap: 24px; padding: 10px 0; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+.logo:hover { color: #fff; }
+.main-nav { display: flex; gap: 18px; flex: 1; flex-wrap: wrap; }
+.main-nav a { color: #fff; text-decoration: none; font-weight: 600; opacity: 0.92; }
+.main-nav a:hover { opacity: 1; text-decoration: underline; color: #fff; }
+.nav-admin { background: rgba(0, 0, 0, 0.18); padding: 2px 10px; border-radius: 999px; }
+.user-box { display: flex; align-items: center; gap: 10px; }
+.user-name { color: #fff; font-weight: 700; }
+.site-header .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+.site-header .btn-ghost:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+
+/* ---------- Кнопки ---------- */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.08s, background 0.15s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-play { background: var(--bird); color: #fff; box-shadow: 0 3px 0 var(--bird-dark); }
+.btn-play:hover { background: #ff5a6d; color: #fff; }
+.btn-ghost { background: transparent; color: var(--sky-top); border-color: currentColor; }
+.btn-ghost:hover { background: #eaf5ff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #b83232; color: #fff; }
+.btn-github { background: #24292f; color: #fff; display: block; text-align: center; }
+.btn-github:hover { background: #3a4048; color: #fff; }
+.btn-big { padding: 12px 26px; font-size: 1.1rem; }
+.btn-small { padding: 4px 10px; font-size: 0.85rem; }
+.link-button { background: none; border: none; color: var(--danger); cursor: pointer; font: inherit; font-size: 0.85rem; padding: 0; }
+form.inline { display: inline; }
+
+/* ---------- Головна: небо з хмарами з гри ---------- */
+.hero {
+    background:
+        url("../img/sky-1.png") repeat-x center bottom / auto 70%,
+        url("../img/sky-2.png") repeat-x center bottom / auto 85%,
+        url("../img/sky-3.png") repeat-x center / auto 100%,
+        var(--sky-top);
+    color: #fff;
+    padding: 48px 0 110px;
+}
+.hero-content { display: flex; align-items: center; gap: 32px; }
+.hero h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); text-shadow: 0 2px 6px rgba(0, 40, 80, 0.35); }
+.hero .lead { font-size: 1.1rem; max-width: 600px; text-shadow: 0 1px 4px rgba(0, 40, 80, 0.35); }
+.hero .btn-ghost { color: #fff; }
+.hero-bird { width: 200px; animation: flap 1.6s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.2)); }
+@keyframes flap {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-14px) rotate(4deg); }
+}
+
+/* ---------- Картки та сітки ---------- */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+}
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+main.grid-3 { margin-top: -70px; position: relative; }
+.muted { color: var(--ink-soft); }
+.small { font-size: 0.85rem; }
+.prose p, .prose li { line-height: 1.6; }
+.badge { background: #e0efff; color: var(--sky-top); padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.badge-danger { background: #ffe3e3; color: var(--danger); }
+
+.mini-board { padding-left: 22px; }
+.mini-board li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.news-mini { margin-bottom: 12px; }
+
+/* ---------- Таблиці ---------- */
+.board { width: 100%; border-collapse: collapse; }
+.board th, .board td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.board th { color: var(--ink-soft); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.board tr.podium td:first-child { font-weight: 800; color: var(--bird); }
+.board .actions { white-space: nowrap; display: flex; gap: 6px; }
+.row-banned { opacity: 0.55; }
+table.card { padding: 0; overflow: hidden; }
+
+.tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.tabs a { padding: 6px 14px; border-radius: 999px; text-decoration: none; background: #eaf5ff; font-weight: 600; }
+.tabs a.active { background: var(--sky-top); color: #fff; }
+.pager { display: flex; gap: 16px; justify-content: center; align-items: center; margin-top: 16px; }
+
+/* ---------- Статистика ---------- */
+.stat { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.stat-value { font-size: 2rem; font-weight: 800; color: var(--bird); }
+
+/* ---------- Форми ---------- */
+.auth-box { width: min(440px, 100% - 32px); }
+.form { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.form input, .form textarea, .search input {
+    font: inherit;
+    padding: 10px 12px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: #fbfdff;
+}
+.form input:focus, .form textarea:focus { outline: none; border-color: var(--sky-top); }
+.field-error { color: var(--danger); font-weight: 500; }
+.divider { text-align: center; color: var(--ink-soft); margin: 14px 0; }
+.search { display: flex; gap: 8px; margin-bottom: 16px; }
+.search input { flex: 1; }
+
+.alert { padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; }
+.alert p { margin: 0; }
+.alert.success { background: #e3f7ea; color: var(--ok); }
+.alert.error { background: #ffe9e9; color: var(--danger); }
+
+/* ---------- Новини й коментарі ---------- */
+.news-body, .preview, .bio { white-space: pre-line; line-height: 1.6; }
+.comment { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.comment p { margin: 6px 0 0; white-space: pre-line; }
+.comment-head { display: flex; gap: 10px; align-items: baseline; }
+
+.controls td { padding: 6px 12px 6px 0; }
+kbd { background: #eef3f8; border: 1px solid #c9d6e3; border-bottom-width: 3px; border-radius: 6px; padding: 2px 8px; font-family: inherit; }
+
+.error-page { text-align: center; }
+.error-page h1 { font-size: 4rem; color: var(--bird); margin-bottom: 0; }
+
+/* ---------- Підвал ---------- */
+.site-footer { background: var(--ink); color: #c8d6e5; padding: 16px 0; font-size: 0.9rem; }
+.site-footer .container { display: flex; gap: 10px; flex-wrap: wrap; }
+.site-footer a { color: #c8d6e5; }
+
+/* ---------- Мобільні ---------- */
+@media (max-width: 800px) {
+    .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .hero-content { flex-direction: column; text-align: center; }
+    .hero-bird { width: 140px; }
+    .main-nav { order: 3; width: 100%; }
+    .board .actions { flex-direction: column; }
+}

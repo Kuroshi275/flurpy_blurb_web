@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Редагування профілю')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container auth-box">
+    <section class="card">
+        <h1>Мій профіль</h1>
+        <form th:action="@{/profile/edit}" th:object="${form}" method="post" class="form">
+            <label>Про себе
+                <textarea th:field="*{bio}" rows="4" maxlength="200"></textarea>
+                <small class="field-error" th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}"></small>
+            </label>
+            <button type="submit" class="btn btn-play">Зберегти</button>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

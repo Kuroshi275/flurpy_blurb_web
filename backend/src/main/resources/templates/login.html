@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Вхід')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container auth-box">
+    <section class="card">
+        <h1>Вхід</h1>
+        <div th:if="${param.registered}" class="alert success">Акаунт створено. Тепер увійди.</div>
+        <div th:if="${param.error}" class="alert error">Невірний нік або пароль, або акаунт заблоковано.</div>
+        <div th:if="${param.oauthError}" class="alert error">Не вдалося увійти через GitHub.</div>
+        <form th:action="@{/login}" method="post" class="form">
+            <label>Нік
+                <input type="text" name="username" required autofocus autocomplete="username">
+            </label>
+            <label>Пароль
+                <input type="password" name="password" required autocomplete="current-password">
+            </label>
+            <button type="submit" class="btn btn-play">Увійти</button>
+        </form>
+        <th:block th:if="${githubEnabled}">
+            <div class="divider">або</div>
+            <a th:href="@{/oauth2/authorization/github}" class="btn btn-github">Увійти через GitHub</a>
+        </th:block>
+        <p class="muted">Немає акаунта? <a th:href="@{/register}">Зареєструватися</a></p>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

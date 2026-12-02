@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Реєстрація')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container auth-box">
+    <section class="card">
+        <h1>Реєстрація</h1>
+        <form th:action="@{/register}" th:object="${form}" method="post" class="form">
+            <div th:if="${#fields.hasGlobalErrors()}" class="alert error">
+                <p th:each="err : ${#fields.globalErrors()}" th:text="${err}">Помилка</p>
+            </div>
+            <label>Нік
+                <input type="text" th:field="*{username}" required autocomplete="username">
+                <small class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></small>
+            </label>
+            <label>Email (необов'язково)
+                <input type="email" th:field="*{email}" autocomplete="email">
+                <small class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+            </label>
+            <label>Пароль
+                <input type="password" th:field="*{password}" required autocomplete="new-password">
+                <small class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+            </label>
+            <label>Повтор пароля
+                <input type="password" th:field="*{confirmPassword}" required autocomplete="new-password">
+                <small class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></small>
+            </label>
+            <button type="submit" class="btn btn-play">Створити акаунт</button>
+        </form>
+        <th:block th:if="${githubEnabled}">
+            <div class="divider">або</div>
+            <a th:href="@{/oauth2/authorization/github}" class="btn btn-github">Через GitHub</a>
+        </th:block>
+        <p class="muted">Вже є акаунт? <a th:href="@{/login}">Увійти</a></p>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

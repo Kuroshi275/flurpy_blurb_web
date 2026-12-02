@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Як грати')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <article class="card prose">
+        <h1>Як грати</h1>
+        <table class="controls">
+            <tr><td><kbd>Пробіл</kbd></td><td>Помах крилами. Перше натискання запускає гру.</td></tr>
+            <tr><td><kbd>Ліва кнопка миші</kbd></td><td>Випустити ракету (є перезарядка).</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Пауза / продовжити.</td></tr>
+        </table>
+        <h2>Правила</h2>
+        <ol>
+            <li>За кожну пройдену трубу - 1 очко.</li>
+            <li>Зіткнення з трубою чи краєм екрана - кінець гри.</li>
+            <li>Якщо на трубі є кнопка, влучи в неї ракетою - труба розсунеться.</li>
+            <li>Кожні 5 очок гра прискорюється.</li>
+        </ol>
+        <h2>Рекорди</h2>
+        <p>Щоб результат потрапив у таблицю, увійди в акаунт перед грою. Без входу рекорд зберігається
+            лише у твоєму браузері.</p>
+    </article>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Адмін-панель')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Адмін-панель</h1>
+    <nav th:replace="~{fragments/admin :: tabs('dashboard')}"></nav>
+    <section class="grid-4 stats">
+        <div class="card stat"><span class="stat-value" th:text="${playerCount}">0</span><span>гравців</span></div>
+        <div class="card stat"><span class="stat-value" th:text="${scoreCount}">0</span><span>результатів</span></div>
+        <div class="card stat"><span class="stat-value" th:text="${newsCount}">0</span><span>новин</span></div>
+        <div class="card stat"><span class="stat-value" th:text="${commentCount}">0</span><span>коментарів</span></div>
+    </section>
+    <section class="card">
+        <h2>Швидкі дії</h2>
+        <p><a th:href="@{/admin/news/new}" class="btn btn-play">Опублікувати новину</a></p>
+        <p class="muted">Заблоковані гравці не можуть увійти і зникають з таблиці рекордів.</p>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

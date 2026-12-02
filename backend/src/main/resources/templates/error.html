@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Помилка')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <section class="card error-page">
+        <h1 th:text="${status}">404</h1>
+        <p th:switch="${status}">
+            <span th:case="404">Такої сторінки немає. Можливо, пташка її з'їла.</span>
+            <span th:case="403">Немає доступу до цієї сторінки.</span>
+            <span th:case="*">Щось пішло не так. Спробуй ще раз трохи пізніше.</span>
+        </p>
+        <!-- Деталі показуються лише для помилок користувача (4xx), не для помилок сервера -->
+        <p th:if="${status != null and status < 500 and message != null and message != ''}" class="muted" th:text="${message}"></p>
+        <a th:href="@{/}" class="btn btn-play">На головну</a>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

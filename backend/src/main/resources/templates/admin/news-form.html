@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Новина')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <h1 th:text="${postId == null} ? 'Нова новина' : 'Редагування новини'">Новина</h1>
+    <nav th:replace="~{fragments/admin :: tabs('news')}"></nav>
+    <section class="card">
+        <form th:action="${postId == null} ? @{/admin/news/new} : @{/admin/news/{id}/edit(id=${postId})}"
+              th:object="${form}" method="post" class="form">
+            <label>Заголовок
+                <input type="text" th:field="*{title}" maxlength="150" required>
+                <small class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></small>
+            </label>
+            <label>Текст
+                <textarea th:field="*{body}" rows="10" maxlength="5000" required></textarea>
+                <small class="field-error" th:if="${#fields.hasErrors('body')}" th:errors="*{body}"></small>
+            </label>
+            <button type="submit" class="btn btn-play">Зберегти</button>
+            <a th:href="@{/admin/news}" class="btn btn-ghost">Скасувати</a>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

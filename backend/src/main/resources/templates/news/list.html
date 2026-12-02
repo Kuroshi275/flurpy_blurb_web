@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Новини')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <h1>Новини</h1>
+    <p th:if="${posts.isEmpty()}" class="muted">Новин поки немає.</p>
+    <article class="card" th:each="post : ${posts.content}">
+        <h2><a th:href="@{/news/{id}(id=${post.id})}" th:text="${post.title}">Заголовок</a></h2>
+        <div class="muted small" th:text="${@fmt.dateTime(post.publishedAt)}">дата</div>
+        <p class="preview" th:text="${#strings.abbreviate(post.body, 220)}">Текст</p>
+        <a th:href="@{/news/{id}(id=${post.id})}">Читати і коментувати &rarr;</a>
+    </article>
+    <div class="pager" th:if="${posts.totalPages > 1}">
+        <a th:if="${posts.hasPrevious()}" th:href="@{/news(page=${posts.number - 1})}">&larr; Новіші</a>
+        <a th:if="${posts.hasNext()}" th:href="@{/news(page=${posts.number + 1})}">Старіші &rarr;</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

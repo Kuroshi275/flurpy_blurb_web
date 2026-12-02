@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="tabs(active)" class="tabs admin-tabs">
+    <a th:href="@{/admin}" th:classappend="${active == 'dashboard'} ? 'active'">Огляд</a>
+    <a th:href="@{/admin/news}" th:classappend="${active == 'news'} ? 'active'">Новини</a>
+    <a th:href="@{/admin/players}" th:classappend="${active == 'players'} ? 'active'">Гравці</a>
+    <a th:href="@{/admin/scores}" th:classappend="${active == 'scores'} ? 'active'">Рекорди</a>
+</nav>
+<div th:fragment="flash">
+    <div th:if="${message}" class="alert success" th:text="${message}">ok</div>
+    <div th:if="${error}" class="alert error" th:text="${error}">error</div>
+</div>
+</body>
+</html>

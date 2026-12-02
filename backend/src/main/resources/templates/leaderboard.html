@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Рекорди')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <section class="card">
+        <h1>Таблиця рекордів</h1>
+        <nav class="tabs">
+            <a th:each="p : ${periods}"
+               th:href="@{/leaderboard(period=${#strings.toLowerCase(p.name())})}"
+               th:text="${p.title}"
+               th:classappend="${p == period} ? 'active'">Період</a>
+        </nav>
+
+        <p th:if="${rows.isEmpty()}" class="muted">За цей період рекордів немає.</p>
+
+        <table class="board" th:unless="${rows.isEmpty()}">
+            <thead>
+            <tr><th>#</th><th>Гравець</th><th>Рекорд</th><th>Ігор</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="row, it : ${rows.content}" th:classappend="${rankOffset + it.count <= 3} ? 'podium'">
+                <td th:text="${rankOffset + it.count}">1</td>
+                <td><a th:href="@{/players/{u}(u=${row.username()})}" th:text="${row.username()}">нік</a></td>
+                <td><strong th:text="${row.bestScore()}">0</strong></td>
+                <td th:text="${row.games()}">0</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="pager" th:if="${rows.totalPages > 1}">
+            <a th:if="${rows.hasPrevious()}"
+               th:href="@{/leaderboard(period=${#strings.toLowerCase(period.name())},page=${rows.number - 1})}">&larr; Назад</a>
+            <span th:text="|Сторінка ${rows.number + 1} з ${rows.totalPages}|">1/1</span>
+            <a th:if="${rows.hasNext()}"
+               th:href="@{/leaderboard(period=${#strings.toLowerCase(period.name())},page=${rows.number + 1})}">Далі &rarr;</a>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

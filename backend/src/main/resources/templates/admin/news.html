@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Адмін: новини')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Новини</h1>
+    <nav th:replace="~{fragments/admin :: tabs('news')}"></nav>
+    <div th:replace="~{fragments/admin :: flash}"></div>
+    <p><a th:href="@{/admin/news/new}" class="btn btn-play">+ Нова новина</a></p>
+    <table class="board card">
+        <thead><tr><th>Дата</th><th>Заголовок</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="post : ${posts}">
+            <td th:text="${@fmt.dateTime(post.publishedAt)}">дата</td>
+            <td><a th:href="@{/news/{id}(id=${post.id})}" th:text="${post.title}">заголовок</a></td>
+            <td class="actions">
+                <a th:href="@{/admin/news/{id}/edit(id=${post.id})}" class="btn btn-ghost btn-small">Редагувати</a>
+                <form th:action="@{/admin/news/{id}/delete(id=${post.id})}" method="post" class="inline"
+                      onsubmit="return confirm('Видалити новину разом з коментарями?')">
+                    <button type="submit" class="btn btn-danger btn-small">Видалити</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

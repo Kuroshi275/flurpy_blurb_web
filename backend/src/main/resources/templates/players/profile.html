@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${player.username})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <div th:if="${param.saved}" class="alert success">Профіль збережено.</div>
+    <section class="card profile-head">
+        <div>
+            <h1 th:text="${player.username}">нік</h1>
+            <p class="muted">
+                <span th:text="|У грі з ${@fmt.date(player.createdAt)}|">У грі з ...</span>
+                <span th:if="${player.admin}" class="badge">адміністратор</span>
+                <span th:if="${player.banned}" class="badge badge-danger">заблоковано</span>
+            </p>
+            <p th:if="${player.bio}" th:text="${player.bio}" class="bio">Про себе</p>
+            <a th:if="${isMe}" th:href="@{/profile/edit}" class="btn btn-ghost">Редагувати профіль</a>
+        </div>
+    </section>
+
+    <section class="grid-3 stats">
+        <div class="card stat"><span class="stat-value" th:text="${stats.bestScore()}">0</span><span>рекорд</span></div>
+        <div class="card stat"><span class="stat-value" th:text="${stats.games()}">0</span><span>ігор</span></div>
+        <div class="card stat"><span class="stat-value" th:text="${stats.rank() > 0} ? '#' + ${stats.rank()} : '-'">-</span><span>місце</span></div>
+    </section>
+
+    <section class="card">
+        <h2>Останні забіги</h2>
+        <p th:if="${#lists.isEmpty(stats.recent())}" class="muted">Ще немає жодного забігу.</p>
+        <table class="board" th:unless="${#lists.isEmpty(stats.recent())}">
+            <thead><tr><th>Дата</th><th>Рахунок</th><th>Тривалість</th></tr></thead>
+            <tbody>
+            <tr th:each="s : ${stats.recent()}">
+                <td th:text="${@fmt.dateTime(s.createdAt)}">дата</td>
+                <td><strong th:text="${s.points}">0</strong></td>
+                <td th:text="${@fmt.duration(s.durationMs)}">0:00</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

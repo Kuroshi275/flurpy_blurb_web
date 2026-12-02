@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Адмін: рекорди')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Останні результати</h1>
+    <nav th:replace="~{fragments/admin :: tabs('scores')}"></nav>
+    <div th:replace="~{fragments/admin :: flash}"></div>
+    <p class="muted">Підозрілі результати (дуже великий рахунок за малий час) можна видалити.</p>
+    <table class="board card">
+        <thead><tr><th>Дата</th><th>Гравець</th><th>Рахунок</th><th>Тривалість</th><th>Очок/хв</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="s : ${scores.content}">
+            <td th:text="${@fmt.dateTime(s.createdAt)}">дата</td>
+            <td><a th:href="@{/players/{u}(u=${s.player.username})}" th:text="${s.player.username}">нік</a></td>
+            <td><strong th:text="${s.points}">0</strong></td>
+            <td th:text="${@fmt.duration(s.durationMs)}">0:00</td>
+            <td th:text="${s.durationMs > 0} ? ${#numbers.formatDecimal(s.points * 60000.0 / s.durationMs, 1, 1)} : '-'">0</td>
+            <td>
+                <form th:action="@{/admin/scores/{id}/delete(id=${s.id})}" method="post" class="inline"
+                      onsubmit="return confirm('Видалити результат?')">
+                    <button type="submit" class="btn btn-danger btn-small">Видалити</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="pager" th:if="${scores.totalPages > 1}">
+        <a th:if="${scores.hasPrevious()}" th:href="@{/admin/scores(page=${scores.number - 1})}">&larr; Новіші</a>
+        <a th:if="${scores.hasNext()}" th:href="@{/admin/scores(page=${scores.number + 1})}">Старіші &rarr;</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

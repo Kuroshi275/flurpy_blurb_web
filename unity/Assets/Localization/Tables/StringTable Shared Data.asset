@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: StringTable Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: StringTable
+  m_TableCollectionNameGuidString: 5b8cbfd8f3214fc4f8daaaac213e4617
+  m_Entries:
+  - m_Id: 35056799744
+    m_Key: MainMenuKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934307188736
+    m_Key: PlayKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967425413120
+    m_Key: SettingsKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009456533504
+    m_Key: ExitKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1263417446400
+    m_Key: MusicKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1308413939712
+    m_Key: BackKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 768914121052160
+    m_Key: GameOverKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 768952905781248
+    m_Key: YourScoreKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 768993007521792
+    m_Key: YourBestScoreKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 769054407938048
+    m_Key: TryAgainKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 773449669431296
+    m_Key: PauseKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 773558499037184
+    m_Key: ScoreKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 835219507400704
+    m_Key: EffectsKey
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 3565389713334337536
+  references:
+    version: 2
+    RefIds:
+    - rid: 3565389713334337536
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1770044232664

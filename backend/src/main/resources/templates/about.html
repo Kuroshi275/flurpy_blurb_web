@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Про гру')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <article class="card prose">
+        <h1>Про гру</h1>
+        <p><strong>Flurpy Blurb</strong> - 2D-аркада в жанрі endless runner, натхненна класичним Flappy Bird.
+            Пташка летить крізь нескінченний коридор труб, а завдання гравця - протриматися якомога довше.</p>
+        <h2>Чим вона відрізняється</h2>
+        <ul>
+            <li><strong>Ракети.</strong> Пташка вміє стріляти. Деякі труби закриті, і відкрити прохід можна,
+                лише влучивши ракетою в кнопку на трубі.</li>
+            <li><strong>Зростаюча складність.</strong> Кожні 5 очок труби рухаються швидше і з'являються частіше.</li>
+            <li><strong>Дві мови.</strong> Інтерфейс гри українською та англійською.</li>
+        </ul>
+        <h2>Технології</h2>
+        <ul>
+            <li>Гра: Unity (C#), збірка WebGL</li>
+            <li>Сайт і API: Java, Spring Boot, Thymeleaf, Spring Security, PostgreSQL</li>
+            <li>Клієнт: React + TypeScript</li>
+        </ul>
+    </article>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: StringTable_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 5b8cbfd8f3214fc4f8daaaac213e4617, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 35056799744
+    m_Localized: Main Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009456533504
+    m_Localized: Exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967425413120
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934307188736
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1263417446400
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1308413939712
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 768914121052160
+    m_Localized: Game Over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 768952905781248
+    m_Localized: 'Your Score:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 768993007521792
+    m_Localized: 'Your Best Score:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 769054407938048
+    m_Localized: Try Again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 773449669431296
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 773558499037184
+    m_Localized: Score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 835219507400704
+    m_Localized: Effects
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

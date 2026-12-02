@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Адмін: гравці')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Гравці</h1>
+    <nav th:replace="~{fragments/admin :: tabs('players')}"></nav>
+    <div th:replace="~{fragments/admin :: flash}"></div>
+    <form th:action="@{/admin/players}" method="get" class="search">
+        <input type="search" name="q" th:value="${q}" placeholder="Пошук за ніком">
+        <button type="submit" class="btn btn-ghost">Знайти</button>
+    </form>
+    <table class="board card">
+        <thead><tr><th>Нік</th><th>Вхід</th><th>Зареєстровано</th><th>Роль</th><th>Статус</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="p : ${players.content}" th:classappend="${p.banned} ? 'row-banned'">
+            <td><a th:href="@{/players/{u}(u=${p.username})}" th:text="${p.username}">нік</a></td>
+            <td th:text="${p.githubId != null} ? 'GitHub' : 'пароль'">пароль</td>
+            <td th:text="${@fmt.date(p.createdAt)}">дата</td>
+            <td th:text="${p.role}">USER</td>
+            <td th:text="${p.banned} ? 'заблоковано' : 'активний'">активний</td>
+            <td class="actions">
+                <form th:action="@{/admin/players/{id}/ban(id=${p.id})}" method="post" class="inline">
+                    <input type="hidden" name="banned" th:value="${!p.banned}">
+                    <button type="submit" th:class="${p.banned} ? 'btn btn-ghost btn-small' : 'btn btn-danger btn-small'"
+                            th:text="${p.banned} ? 'Розблокувати' : 'Заблокувати'">Заблокувати</button>
+                </form>
+                <form th:action="@{/admin/players/{id}/role(id=${p.id})}" method="post" class="inline">
+                    <input type="hidden" name="role" th:value="${p.admin} ? 'USER' : 'ADMIN'">
+                    <button type="submit" class="btn btn-ghost btn-small"
+                            th:text="${p.admin} ? 'Зняти адміна' : 'Зробити адміном'">Роль</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="pager" th:if="${players.totalPages > 1}">
+        <a th:if="${players.hasPrevious()}" th:href="@{/admin/players(q=${q},page=${players.number - 1})}">&larr; Назад</a>
+        <a th:if="${players.hasNext()}" th:href="@{/admin/players(q=${q},page=${players.number + 1})}">Далі &rarr;</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
