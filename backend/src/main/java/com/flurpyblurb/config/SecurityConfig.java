@@ -35,8 +35,8 @@ import java.util.List;
 
 /**
  * Два ланцюжки безпеки:
- * 1) /api/** - REST API для гри (ЛР3): без сесій, автентифікація JWT-токеном.
- * 2) усе інше - сайт (ЛР1): сесії, форма логіну, вхід через GitHub, CSRF-захист форм.
+ * 1) /api/** - REST API для гри: без сесій, автентифікація JWT-токеном.
+ * 2) усе інше - сайт: сесії, форма логіну, вхід через GitHub, CSRF-захист форм.
  */
 @Configuration
 @EnableMethodSecurity
@@ -107,7 +107,7 @@ public class SecurityConfig {
                     .userInfoEndpoint(ui -> ui.userService(githubUserService)));
         }
 
-        // Базові заголовки безпеки (детальніше - ЛР5)
+        // Базові заголовки безпеки
         http.headers(headers -> headers
                 .frameOptions(frame -> frame.sameOrigin())
                 .contentSecurityPolicy(csp -> csp.policyDirectives(

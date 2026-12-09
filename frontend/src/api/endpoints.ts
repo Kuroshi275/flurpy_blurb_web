@@ -11,7 +11,7 @@ import type {
   TokenResponse,
 } from './types'
 
-/** Усі виклики власного REST API (ЛР3) в одному місці. */
+/** Усі виклики власного REST API в одному місці. */
 export const gameApi = {
   register: (username: string, password: string, email?: string) =>
     api<TokenResponse>('/api/auth/register', {

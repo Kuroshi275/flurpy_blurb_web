@@ -15,12 +15,6 @@ MonoBehaviour:
   m_GroupName: Localization-Locales
   m_GUID: 38df3c0136cde72448375e919681bf80
   m_SerializeEntries:
-  - m_GUID: 29268df2f2413b64fbe9013b22207d9c
-    m_Address: Ukrainian (Ukraine) (uk-UA)
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2dd88d5301453b44b811ddf13d4e382b
     m_Address: Ukrainian (uk)
     m_ReadOnly: 1

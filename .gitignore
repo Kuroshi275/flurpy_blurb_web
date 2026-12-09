@@ -54,4 +54,3 @@ frontend/*.local
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
-loadtest/results/

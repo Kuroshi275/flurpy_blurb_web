@@ -4,7 +4,7 @@ import com.flurpyblurb.config.AppProperties;
 import org.springframework.stereotype.Component;
 
 /**
- * Перевірка правдоподібності результату (ЛР5).
+ * Перевірка правдоподібності результату.
  * У грі за одну трубу дається 1 очко, а труби з'являються не частіше ніж раз на секунду,
  * тому за durationMs мілісекунд неможливо набрати більше ніж ~durationMs/1000 очок.
  */

@@ -13,7 +13,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 
-/** Видача JWT-токенів для API (ЛР3). */
+/** Видача JWT-токенів для API. */
 @Service
 public class JwtService {
 
