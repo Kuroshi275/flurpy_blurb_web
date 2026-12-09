@@ -44,3 +44,4 @@ Settings such as `JWT_SECRET`, `ADMIN_PASSWORD` and database access are passed a
 ## Tech stack
 
 Java 21, Spring Boot, Spring Security, Spring Data JPA, Thymeleaf, React, TypeScript, Vite, Unity 6.
+
